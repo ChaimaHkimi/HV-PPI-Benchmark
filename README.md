@@ -35,7 +35,7 @@
 
 ## Overview
 
-This repository provides the data, code, and configuration files associated with our study on **machine learning-based prediction of virus–host protein–protein interactions (PPIs)**.
+This repository provides the data, code, and configuration files associated with our study on **Leveraging Artificial Intelligence for Predicting Human-Viral Protein-Protein Interactions: A Benchmarking Study to Address Key Challenges**.
 
 The central objective is to systematically evaluate the ability of multiple machine learning classifiers to distinguish interacting from non-interacting virus–host protein pairs, across three viral systems and under varying levels of class imbalance — conditions that closely reflect the biological reality of PPI datasets.
 

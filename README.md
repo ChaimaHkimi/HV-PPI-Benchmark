@@ -111,7 +111,7 @@ For each of the three viral systems, the `data/raw/` directory contains two file
 
 Negative interactions (non-interacting pairs) were generated under the **Closed World Assumption (CWA)**: protein pairs absent from known interaction databases are treated as non-interacting. This is a widely adopted strategy in PPI prediction due to the absence of experimentally confirmed non-interactions.
 
-**Important limitation:** Some negative samples may represent **undiscovered true interactions** (false negatives). This is an inherent limitation of the field and is discussed further in the [Limitations](#limitations) section.
+**Important limitation:** Some negative samples may represent **undiscovered true interactions** (false negatives). 
 
 ### Processed Datasets
 
@@ -267,16 +267,6 @@ Model performance results are stored in the `results/` directory, organized by v
 
 For a full discussion of results and their biological interpretation, refer to the associated publication (see [Citation](#citation)).
 
----
-
-## Limitations
-
-The following limitations should be considered when interpreting results:
-
-- **False negatives in negative sets:** Negative samples are constructed under the Closed World Assumption; some may represent true but uncharacterized interactions.
-- **Protein-level data leakage:** Pair-level splitting does not prevent individual proteins from appearing in both training and evaluation sets. This may inflate performance estimates.
-- **Sequences not included:** Protein sequences are not redistributed in this repository; users must retrieve them from UniProt.
-- **Generalizability:** Models are trained and evaluated on curated benchmark datasets; performance on novel or low-coverage viral systems may differ.
 
 ---
 
@@ -302,10 +292,10 @@ If you use this repository or the associated datasets in your research, please c
 
 For questions, bug reports, or collaboration inquiries, please contact:
 
-**[Your Name]**
+**[Chaima Hkimi]**
 Laboratory of Bioinformatics, Biomathematics and Biostatistics (BIMS)
 Institut Pasteur de Tunis — Université de Tunis El Manar
-📧 [your.email@example.com]
+📧 [hkimichaima27@gmail.com] / 📧 [chaimahkimi@pasteur.utm.tn]
 
 ---
 

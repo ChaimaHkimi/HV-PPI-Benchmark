@@ -1,7 +1,7 @@
 # Virus–Host Protein–Protein Interaction Prediction Using Machine Learning
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python">
   <!--<img src="https://img.shields.io/badge/License-MIT-green" alt="License"> -->
   <img src="https://img.shields.io/badge/Status-Active-brightgreen" alt="Status">
   <img src="https://img.shields.io/badge/Viruses-HIV--1%20%7C%20WNV%20%7C%20SARS--CoV--2-orange" alt="Viruses">

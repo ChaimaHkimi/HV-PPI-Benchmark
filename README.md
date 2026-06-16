@@ -137,15 +137,15 @@ Protein pairs are encoded using **descriptor-based feature extraction** methods 
 
 The following sequence-derived descriptors are implemented:
 
-| Descriptor | Abbreviation | Description |
-|---|---|---|
-| Dipeptide Composition | DPC | Frequency of all 400 dipeptide combinations |
-| Composition–Transition–Distribution | CT | Physicochemical property groupings and transitions |
-| Pseudo Amino Acid Composition | PAAC | Sequence-order information via correlation factors |
-| Quasi-Sequence Order | QSO | Long-range sequence-order coupling |
-| Combined descriptor | COMB | Concatenation of multiple descriptors |
+| Descriptor | Abbreviation | Description | Feature Vector Size |
+|---|---|---|---|
+| Dipeptide Composition | DPC | Fraction of adjacent pairs of amino acids in a protein sequence | 400|
+| Conjoint triad | CT | Dipoles and volumes of the side chains | 343 |
+| Pseudo Amino Acid Composition (type I) | PAAC | Hydrophobicity, hydrophilicity, and side chain mass of the 20 natural amino acids | 21 |
+| Quasi-Sequence Order | QSO | Hydrophobicity, hydrophilicity, polarity, side-chain volume| 42|
+| Combination-set | DPC + CT + PAAC + QSO | Concatenation of multiple descriptors | 806 |
 
-The feature encoding pipeline is **modular**: different descriptors can be selected via configuration parameters without modifying the core codebase.
+> **Note:** The feature encoding pipeline is **modular**: different descriptors can be selected via configuration parameters without modifying the core codebase.
 
 ---
 
@@ -153,10 +153,21 @@ The feature encoding pipeline is **modular**: different descriptors can be selec
 
 ### Data Splitting
 
-- Splitting is performed at the **interaction pair level**
-- Training and independent evaluation sets are constructed with **no overlap at the pair level**
-- **Protein-level overlap** between training and independent sets may occur (i.e., a protein appearing in a training pair may also appear in an evaluation pair, but in a different combination)
-- This is acknowledged as a limitation and is consistent with common practice in the field
+Splitting is performed at the **interaction pair level**. To construct the independent evaluation set, ⅕ of the positive interactions (PI) and ⅕ of the negative interactions (NI) were randomly sampled based on the predefined imbalance ratio. The remaining were used for training. **No pair-level overlap exists between the two sets**.
+
+```
+Full Dataset [sampled at ratio r = 1:1 / 1:25 / 1:50 / 1:100]
+│
+├── Independent dataset 
+│   ├── 1/5 → Positive Interactions (PI)
+│   └── 1/5 → Negative Interactions (NI)
+│
+└── Training Dataset  
+    └──  Remaining PPIs
+
+```
+> **Note:** Protein-level overlap between training and independent sets may still occur — a protein appearing in a training pair may appear in a different pair in the evaluation set. This is acknowledged as a limitation inherent to pair-level splitting strategies.
+
 
 ### Class Imbalance Settings
 
@@ -182,7 +193,7 @@ The following classifiers are benchmarked:
 | Gradient Boosting Machine | GBM |
 | Gaussian Naïve Bayes | GNB |
 
-Models are evaluated on the independent test set using standard binary classification metrics (AUROC, precision, recall, F1-score, MCC), with particular attention to performance under class imbalance.
+Models are evaluated on the independent test set using standard binary classification metrics (Accuracy, AUROC, precision, recall, F1-score, MCC), with particular attention to performance under class imbalance.
 
 ---
 

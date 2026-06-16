@@ -202,13 +202,24 @@ Models are evaluated on the independent test set using standard binary classific
 
 ### Requirements
 
-Install all dependencies using:
+Install all libraries and dependencies using:
 
+**Option 1 — pip (standard Python environment)*
 ```bash
 pip install -r requirements.txt
 ```
-
-Python 3.8 or higher is recommended.
+**Option 2 — Conda environment (recommended for Jupyter users)*
+```bash
+conda create -n ppi-env python=3.8
+conda activate ppi-env
+pip install -r requirements.txt
+```
+**Option 3 — Jupyter kernel registration (for Jupyter Notebook/Desktop users)*
+```bash
+pip install ipykernel
+python -m ipykernel install --user --name ppi-env --display-name "PPI Benchmarking"
+```
+Python 3.11.5 was used in this study with dependencies listed in `requirements.txt/`.
 
 ### Running the Code
 

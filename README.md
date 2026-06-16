@@ -219,7 +219,7 @@ pip install -r requirements.txt
 pip install ipykernel
 python -m ipykernel install --user --name ppi-env --display-name "PPI Benchmarking"
 ```
-Python 3.11.5 was used in this study with dependencies listed in `requirements.txt/`.
+> **Note:** Python 3.11.5 was used in this study with dependencies listed in `requirements.txt/`.
 
 ### Running the Code
 

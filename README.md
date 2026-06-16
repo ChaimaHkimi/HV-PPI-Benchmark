@@ -26,6 +26,8 @@
   - [Requirements](#requirements)
   - [Running the Code](#running-the-code)
   - [Random Seeds](#random-seeds)
+  - [Hyperparameter Optimization](#Hyperparameter-Optimization)
+  - [Feature Transformation and Scaling Strategy for Benchmarking](#Feature-Transformation-and-Scaling-Strategy-for-Benchmarking)
 - [Results](#results)
 - [Limitations](#limitations)
 - [Citation](#citation)
@@ -235,7 +237,23 @@ This will train and evaluate all classifiers on HIV-1 data at a 1:25 imbalance r
 
 ### Random Seeds
 
-All experiments use **fixed random seeds** to ensure full reproducibility. Seed values are defined in the configuration files under `configs/`. To reproduce a specific experimental condition, use the corresponding configuration file without modifying seed parameters.
+All experiments use **fixed random seeds** `random_state=0/` to ensure full reproducibility. 
+
+### Hyperparameter Optimization
+
+Hyperparameter tuning was performed using GridSearchCV with stratified k-fold cross-validation. A predefined search space was specified for each model and kept fixed across all experiments.
+
+To ensure reproducibility, the cross-validation procedure was controlled using a fixed random seed (StratifiedKFold with `shuffle=True/` and `random_state=0/`), resulting in identical data splits across runs. Consequently, the grid search process is deterministic given the same input data. Although hyperparameters are selected dynamically based on cross-validation performance, repeated executions of the pipeline consistently yielded the same optimal configurations. This indicates that the selected hyperparameters correspond to a stable optimum within the defined search space. Overall, the combination of fixed data splits, controlled randomness, and explicitly defined hyperparameter ranges ensures that the optimization procedure is fully reproducible.
+
+### Feature Transformation and Scaling Strategy for Benchmarking
+
+To ensure a fair and consistent comparison across all machine learning models, a unified preprocessing strategy was adopted throughout the benchmarking framework.
+
+First, a Box–Cox power transformation was applied to continuous features to reduce skewness and improve the approximation of Gaussian-like distributions. This transformation helps stabilize variance and improves the comparability of feature representations across the dataset. Since Box–Cox requires strictly positive values, a small constant (either 0.5 or 1) was added to features containing zeros or negative values prior to transformation. This transformation was applied consistently across all models to ensure that performance differences are not influenced by discrepancies in feature distributions, but instead reflect intrinsic differences between learning algorithms.
+
+In addition, feature scaling was applied in a model-specific manner. Algorithms sensitive to feature magnitude (e.g., Support Vector Machines and distance-based methods) were trained using standardized features within dedicated pipelines, whereas scale-invariant models such as decision tree-based methods were used without scaling.
+
+This combined strategy ensures that all models operate on a consistent transformed feature space while preserving model-specific requirements, enabling a fair benchmarking comparison.
 
 ---
 

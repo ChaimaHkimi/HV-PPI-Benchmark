@@ -29,7 +29,6 @@
   - [Hyperparameter Optimization](#Hyperparameter-Optimization)
   - [Feature Transformation and Scaling Strategy for Benchmarking](#Feature-Transformation-and-Scaling-Strategy-for-Benchmarking)
 - [Results](#results)
-- [Limitations](#limitations)
 - [Citation](#citation)
 - [Contact](#contact)
 

@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
+  <!--<img src="https://img.shields.io/badge/License-MIT-green" alt="License"> -->
   <img src="https://img.shields.io/badge/Status-Active-brightgreen" alt="Status">
   <img src="https://img.shields.io/badge/Viruses-HIV--1%20%7C%20WNV%20%7C%20SARS--CoV--2-orange" alt="Viruses">
 </p>
@@ -35,17 +35,17 @@
 
 ## Overview
 
-This repository provides the data, code, and configuration files associated with our study on **Leveraging Artificial Intelligence for Predicting Human-Viral Protein-Protein Interactions: A Benchmarking Study to Address Key Challenges**.
+This repository provides the data, code, and configuration files associated with our study titled **Leveraging Artificial Intelligence for Predicting Human-Viral Protein-Protein Interactions: A Benchmarking Study to Address Key Challenges**.
 
-The central objective is to systematically evaluate the ability of multiple machine learning classifiers to distinguish interacting from non-interacting virus–host protein pairs, across three viral systems and under varying levels of class imbalance — conditions that closely reflect the biological reality of PPI datasets.
+The central objective is to systematically evaluate the ability of multiple machine learning classifiers predict virus–host protein pairs, across three viral systems and under varying levels of class imbalance — conditions that closely reflect the biological reality of PPI datasets.
 
 **Viral systems studied:**
 
-| Virus | Abbreviation | Biological Context |
+| Taxonomy ID | Family | Viral species |
 |---|---|---|
-| Human Immunodeficiency Virus 1 | HIV-1 | Retrovirus; chronic immunodeficiency |
-| West Nile Virus | WNV | Flavivirus; neuroinvasive arboviral disease |
-| Severe Acute Respiratory Syndrome Coronavirus 2 | SARS-CoV-2 | Betacoronavirus; COVID-19 |
+| 11082 | Flaviviridae | West Nile Virus (WNV) |
+| 11676 | Retroviridae | Human Immunodeficiency Virus 1 (HIV-1) |
+| 2697049 | Coronaviridae| Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) |
 
 This work contributes a **benchmarking framework** that can be extended to other viral systems and descriptor types, supporting the development of computational tools for host-directed therapeutic target identification.
 
@@ -58,14 +58,14 @@ This work contributes a **benchmarking framework** that can be extended to other
 ├── data/
 │   ├── raw/                          # Original curated interaction datasets
 │   │   ├── hiv/
-│   │   │   ├── positive.tsv          # Experimentally validated HIV-1–host PPIs
-│   │   │   └── negative.tsv          # Assumed non-interacting protein pairs
+│   │   │   ├── positive.csv          # Experimentally validated HIV-1–host PPIs
+│   │   │   └── negative.csv          # Assumed non-interacting protein pairs
 │   │   ├── wnv/
-│   │   │   ├── positive.tsv
-│   │   │   └── negative.tsv
+│   │   │   ├── positive.csv
+│   │   │   └── negative.csv
 │   │   └── sars_cov_2/
-│   │       ├── positive.tsv
-│   │       └── negative.tsv
+│   │       ├── positive.csv
+│   │       └── negative.csv
 │   │
 │   └── processed/                    # Encoded datasets, split by virus and ratio
 │       ├── hiv/
@@ -100,10 +100,10 @@ This work contributes a **benchmarking framework** that can be extended to other
 
 For each of the three viral systems, the `data/raw/` directory contains two files:
 
-- **`positive.tsv`** — experimentally validated virus–host PPIs curated from established interaction databases (e.g., VirusMentha, IntAct, HPIDB).
-- **`negative.tsv`** — assumed non-interacting protein pairs, constructed computationally (see [Negative Sampling Strategy](#negative-sampling-strategy) below).
+- **`positive.csv`** — experimentally validated virus–host PPIs curated from established interaction databases (e.g., VirusMentha, IntAct, HPIDB).
+- **`negative.csv`** — assumed non-interacting protein pairs, constructed computationally (see [Negative Sampling Strategy](#negative-sampling-strategy) below).
 
-> **Note:** Protein sequences are **not** included in this repository. Each file contains protein identifiers (UniProt accession numbers). Sequences can be retrieved directly from [UniProt](https://www.uniprot.org/) using the provided identifiers.
+> **Note:** Protein sequences are **not** included in this repository. Each file contains protein indentifiers and protein names. Human protein entries are sourced from UniProt, while viral protein entries are sourced from RefSeq.
 
 ### Negative Sampling Strategy
 

@@ -143,7 +143,7 @@ For each of the three viral systems, the `data/raw/` directory contains two file
 - **`positive.csv`** — experimentally validated virus–host PPIs curated from publicly available host-pathogen interaction databases, including IntAct, HPIDB, BioGRID, PHISTO, PHILM2WEB, and VirHostNet, depending on the viral system.
 - **`negative.csv`** — assumed non-interacting protein pairs, constructed computationally (see [Negative Sampling Strategy](#negative-sampling-strategy) below).
 
-> **Note:** The data provided in this repository (data/) is not a direct export of these source databases. Each dataset was filtered, manually curated, labeled, and encoded into descriptor-based feature representations (DPC, CT, PAAC, QSO, COMB) specifically for this benchmarking study. The resulting table structure, column layout, and feature encoding are original to this work and do not follow the schema of any of the source databases.
+> **Note:** The data provided in this repository `(data/)` is not a direct export of these source databases. Each dataset was filtered, manually curated, labeled, and encoded into descriptor-based feature representations (DPC, CT, PAAC, QSO, all) specifically for this benchmarking study. The resulting table structure, column layout, and feature encoding are original to this work and do not follow the schema of any of the source databases.
 
 > **Note:** Protein sequences are **not** included in this repository. Each file contains protein indentifiers and protein names. Human protein entries are sourced from UniProt, while viral protein entries are sourced from RefSeq.
 

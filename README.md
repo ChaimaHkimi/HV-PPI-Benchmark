@@ -56,41 +56,80 @@ This work contributes a **benchmarking framework** that can be extended to other
 
 ```
 .
+.
 ├── data/
 │   ├── raw/                          # Original curated interaction datasets
-│   │   ├── hiv/
+│   │   ├── HIV-1/
 │   │   │   ├── positive.csv          # Experimentally validated HIV-1–host PPIs
 │   │   │   └── negative.csv          # Assumed non-interacting protein pairs
-│   │   ├── wnv/
+│   │   ├── WNV/
 │   │   │   ├── positive.csv
 │   │   │   └── negative.csv
-│   │   └── sars_cov_2/
+│   │   └── SARS-CoV-2/
 │   │       ├── positive.csv
 │   │       └── negative.csv
 │   │
-│   └── processed/                    # Encoded datasets, split by virus and ratio
-│       ├── hiv/
-│       │   └── ratio_*/
-│       │       ├── train_encoded.csv
-│       │       └── independent_encoded.csv
-│       ├── wnv/
-│       │   └── ratio_*/
-│       │       ├── train_encoded.csv
-│       │       └── independent_encoded.csv
-│       └── sars_cov_2/
-│           └── ratio_*/
-│               ├── train_encoded.csv
-│               └── independent_encoded.csv
+│   └── processed/                    # Encoded datasets
+│       ├── HIV-1/
+│       │   ├── train_encoded/
+│       │   │   ├── ratio1/
+│       │   │   │   ├── HIV1_train_CT_R1.csv
+│       │   │   │   ├── HIV1_train_AAC_R1.csv
+│       │   │   │   └── ...
+│       │   │   ├── ratio25/
+│       │   │   ├── ratio50/
+│       │   │   └── ratio100/
+│       │   │
+│       │   └── independent_encoded/
+│       │       ├── ratio1/
+│       │       │   ├── HIV1_ind_CT_R1.csv
+│       │       │   ├── HIV1_ind_AAC_R1.csv
+│       │       │   └── ...
+│       │       ├── ratio25/
+│       │       ├── ratio50/
+│       │       └── ratio100/
+│       │
+│       ├── WNV/
+│       │   ├── train_encoded/
+│       │   │   ├── ratio1/
+│       │   │   │   ├── WNV_train_CT_R1.csv
+│       │   │   │   └── ...
+│       │   │   ├── ratio25/
+│       │   │   ├── ratio50/
+│       │   │   └── ratio100/
+│       │   │
+│       │   └── independent_encoded/
+│       │       ├── ratio1/
+│       │       │   ├── WNV_ind_CT_R1.csv
+│       │       │   └── ...
+│       │       ├── ratio25/
+│       │       ├── ratio50/
+│       │       └── ratio100/
+│       │
+│       └── SARS-CoV-2/
+│           ├── train_encoded/
+│           │   ├── ratio1/
+│           │   │   ├── SARS_train_CT_R1.csv
+│           │   │   └── ...
+│           │   ├── ratio25/
+│           │   ├── ratio50/
+│           │   └── ratio100/
+│           │
+│           └── independent_encoded/
+│               ├── ratio1/
+│               │   ├── SARS_ind_CT_R1.csv
+│               │   └── ...
+│               ├── ratio25/
+│               ├── ratio50/
+│               └── ratio100/
 │
 ├── code/
-│   ├── main.py                       # Main entry point for training and evaluation
-│   ├── data_loader.py                # Dataset loading and preprocessing utilities
-│   ├── feature_encoding.py           # Descriptor-based feature extraction pipeline
-│   └── models.py                     # Classifier definitions and training routines
+│   └── main.py                       # Main entry point for training and evaluation
 │
-├── configs/                          # Configuration files (descriptors, seeds, ratios)
 ├── results/                          # Model performance metrics and output files
+├── requirements.txt
 └── README.md
+
 ```
 
 ---

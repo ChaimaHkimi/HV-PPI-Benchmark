@@ -56,41 +56,80 @@ This work contributes a **benchmarking framework** that can be extended to other
 
 ```
 .
+.
 ├── data/
 │   ├── raw/                          # Original curated interaction datasets
-│   │   ├── hiv/
+│   │   ├── HIV-1/
 │   │   │   ├── positive.csv          # Experimentally validated HIV-1–host PPIs
 │   │   │   └── negative.csv          # Assumed non-interacting protein pairs
-│   │   ├── wnv/
+│   │   ├── WNV/
 │   │   │   ├── positive.csv
 │   │   │   └── negative.csv
-│   │   └── sars_cov_2/
+│   │   └── SARS-CoV-2/
 │   │       ├── positive.csv
 │   │       └── negative.csv
 │   │
-│   └── processed/                    # Encoded datasets, split by virus and ratio
-│       ├── hiv/
-│       │   └── ratio_*/
-│       │       ├── train_encoded.csv
-│       │       └── independent_encoded.csv
-│       ├── wnv/
-│       │   └── ratio_*/
-│       │       ├── train_encoded.csv
-│       │       └── independent_encoded.csv
-│       └── sars_cov_2/
-│           └── ratio_*/
-│               ├── train_encoded.csv
-│               └── independent_encoded.csv
+│   └── processed/                    # Encoded datasets
+│       ├── HIV-1/
+│       │   ├── train_encoded/
+│       │   │   ├── ratio1/
+│       │   │   │   ├── HIV1_train_CT_R1.csv
+│       │   │   │   ├── HIV1_train_AAC_R1.csv
+│       │   │   │   └── ...
+│       │   │   ├── ratio25/
+│       │   │   ├── ratio50/
+│       │   │   └── ratio100/
+│       │   │
+│       │   └── independent_encoded/
+│       │       ├── ratio1/
+│       │       │   ├── HIV1_ind_CT_R1.csv
+│       │       │   ├── HIV1_ind_AAC_R1.csv
+│       │       │   └── ...
+│       │       ├── ratio25/
+│       │       ├── ratio50/
+│       │       └── ratio100/
+│       │
+│       ├── WNV/
+│       │   ├── train_encoded/
+│       │   │   ├── ratio1/
+│       │   │   │   ├── WNV_train_CT_R1.csv
+│       │   │   │   └── ...
+│       │   │   ├── ratio25/
+│       │   │   ├── ratio50/
+│       │   │   └── ratio100/
+│       │   │
+│       │   └── independent_encoded/
+│       │       ├── ratio1/
+│       │       │   ├── WNV_ind_CT_R1.csv
+│       │       │   └── ...
+│       │       ├── ratio25/
+│       │       ├── ratio50/
+│       │       └── ratio100/
+│       │
+│       └── SARS-CoV-2/
+│           ├── train_encoded/
+│           │   ├── ratio1/
+│           │   │   ├── SARS_train_CT_R1.csv
+│           │   │   └── ...
+│           │   ├── ratio25/
+│           │   ├── ratio50/
+│           │   └── ratio100/
+│           │
+│           └── independent_encoded/
+│               ├── ratio1/
+│               │   ├── SARS_ind_CT_R1.csv
+│               │   └── ...
+│               ├── ratio25/
+│               ├── ratio50/
+│               └── ratio100/
 │
 ├── code/
-│   ├── main.py                       # Main entry point for training and evaluation
-│   ├── data_loader.py                # Dataset loading and preprocessing utilities
-│   ├── feature_encoding.py           # Descriptor-based feature extraction pipeline
-│   └── models.py                     # Classifier definitions and training routines
+│   └── main.py                       # Main entry point for training and evaluation
 │
-├── configs/                          # Configuration files (descriptors, seeds, ratios)
 ├── results/                          # Model performance metrics and output files
+├── requirements.txt
 └── README.md
+
 ```
 
 ---
@@ -101,8 +140,10 @@ This work contributes a **benchmarking framework** that can be extended to other
 
 For each of the three viral systems, the `data/raw/` directory contains two files:
 
-- **`positive.csv`** — experimentally validated virus–host PPIs curated from established interaction databases (e.g., VirusMentha, IntAct, HPIDB).
+- **`positive.csv`** — experimentally validated virus–host PPIs curated from publicly available host-pathogen interaction databases, including IntAct, HPIDB, BioGRID, PHISTO, PHILM2WEB, and VirHostNet, depending on the viral system.
 - **`negative.csv`** — assumed non-interacting protein pairs, constructed computationally (see [Negative Sampling Strategy](#negative-sampling-strategy) below).
+
+> **Note:** The data provided in this repository `(data/)` is not a direct export of these source databases. Each dataset was filtered, manually curated, labeled, and encoded into descriptor-based feature representations (DPC, CT, PAAC, QSO, all) specifically for this benchmarking study. The resulting table structure, column layout, and feature encoding are original to this work and do not follow the schema of any of the source databases.
 
 > **Note:** Protein sequences are **not** included in this repository. Each file contains protein indentifiers and protein names. Human protein entries are sourced from UniProt, while viral protein entries are sourced from RefSeq.
 
@@ -210,7 +251,7 @@ pip install -r requirements.txt
 ```
 **Option 2 — Conda environment (recommended for Jupyter users)*
 ```bash
-conda create -n ppi-env python=3.8
+conda create -n ppi-env python=3.11.5
 conda activate ppi-env
 pip install -r requirements.txt
 ```
@@ -226,7 +267,7 @@ python -m ipykernel install --user --name ppi-env --display-name "PPI Benchmarki
 The main script accepts the following arguments:
 
 ```bash
-python main.py --virus <virus> --ratio <ratio> --descriptor <descriptor>
+python3 ./code/main.py --virus <virus> --ratio <ratio> --descriptor <descriptor>
 ```
 
 **Arguments:**
@@ -235,15 +276,15 @@ python main.py --virus <virus> --ratio <ratio> --descriptor <descriptor>
 |---|---|---|
 | `--virus` | `hiv`, `wnv`, `sars_cov_2` | Viral system to use |
 | `--ratio` | `1_1`, `1_25`, `1_50`, `1_100` | Class imbalance ratio |
-| `--descriptor` | `DPC`, `CT`, `PAAC`, `QSO`, `COMB` | Feature descriptor |
+| `--descriptor` | `DPC`, `CT`, `PAAC`, `QSO`, `all` | Feature descriptor |
 
 **Example:**
 
 ```bash
-python main.py --virus hiv --ratio 1_25 --descriptor DPC
+python3 ./code/main.py --virus wnv --ratio 1_1 --descriptor DPC
 ```
 
-This will train and evaluate all classifiers on HIV-1 data at a 1:25 imbalance ratio using dipeptide composition features, and write results to `results/`.
+This will train and evaluate all classifiers on WNV data at a 1:1 balanced ratio using dipeptide composition features, and write results to `results/`.
 
 ### Random Seeds
 
@@ -269,13 +310,12 @@ This combined strategy ensures that all models operate on a consistent transform
 
 ## Results
 
-Model performance results are stored in the `results/` directory, organized by virus, imbalance ratio, and descriptor. Output files include:
+This repository includes a single example result file under `results/`, provided to illustrate the output format produced by main.py. It does not represent the complete set of results. Output files include:
 
 - Per-model evaluation metrics (AUROC, F1, MCC, etc.)
-- Summary comparison tables across classifiers
 - Figures for performance visualization
 
-For a full discussion of results and their biological interpretation, refer to the associated publication (see [Citation](#citation)).
+For all results and a full discussion of results and their biological interpretation, refer to the associated publication (see [Citation](#citation)).
 
 
 ---

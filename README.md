@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python">
-  <!--<img src="https://img.shields.io/badge/License-MIT-green" alt="License"> -->
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen" alt="Status">
   <img src="https://img.shields.io/badge/Viruses-HIV--1%20%7C%20WNV%20%7C%20SARS--CoV--2-orange" alt="Viruses">
 </p>
@@ -30,6 +30,7 @@
   - [Feature Transformation and Scaling Strategy for Benchmarking](#Feature-Transformation-and-Scaling-Strategy-for-Benchmarking)
 - [Results](#results)
 - [Citation](#citation)
+- [Licence](#Licence)
 - [Contact](#contact)
 
 ---
@@ -337,6 +338,16 @@ If you use this repository or the associated datasets in your research, please c
 ```
 
 ---
+## Licence
+
+This repository contains two categories of licensed material:
+
+- Code (code/) is licensed under the MIT License.
+- Negative datasets `(data/raw/*/negative.csv)` and processed/encoded datasets `(data/processed/)` are original work produced for this study and are licensed under Creative Commons Attribution 4.0 International (CC-BY 4.0). You are free to share and adapt this material for any purpose, provided appropriate credit is given.
+
+**Note:** Third-party source data: Positive interaction records `(data/raw/*/positive.csv)` were retrieved and curated from public host-pathogen interaction databases — IntAct, BioGRID, HPIDB, PHISTO, PHILM2WEB, and VirHostNet, depending on the viral system. This repository does not claim ownership over these records and does not override or supersede their original licensing terms. Users wishing to redistribute the original positive interaction records should consult each source database directly.
+
+See LICENSE (code) and DATA_LICENSE.md (data) for full license text.
 
 ## Contact
 

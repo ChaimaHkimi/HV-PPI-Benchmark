@@ -330,7 +330,7 @@ If you use this repository or the associated datasets in your research, please c
   author  = {Hkimi, Chaima and Kamoun, Selim and Khamessi, Oussema and Ghedira, Kais},
   title   = {Leveraging Artificial Intelligence for Predicting Human-Viral Protein-Protein Interactions: A Benchmarking Study to Address Key Challenges},
   journal = {Current Microbiology},
-  year    = {2027},
+  year    = {2026},
   volume  = {84},
   number  = {1},
   pages   = {15},

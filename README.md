@@ -326,14 +326,15 @@ For all results and a full discussion of results and their biological interpreta
 If you use this repository or the associated datasets in your research, please cite:
 
 ```bibtex
-@article{yourpaper2024,
-  author  = {Author, A. and Author, B.},
-  title   = {Title of the paper},
-  journal = {Journal Name},
-  year    = {2024},
-  volume  = {X},
-  pages   = {XX--XX},
-  doi     = {10.XXXX/XXXXXX}
+@article{hkimi2027leveraging,
+  author  = {Hkimi, Chaima and Kamoun, Selim and Khamessi, Oussema and Ghedira, Kais},
+  title   = {Leveraging Artificial Intelligence for Predicting Human-Viral Protein-Protein Interactions: A Benchmarking Study to Address Key Challenges},
+  journal = {Current Microbiology},
+  year    = {2027},
+  volume  = {84},
+  number  = {1},
+  pages   = {15},
+  doi     = {10.1007/s00284-026-05204-6}
 }
 ```
 
